@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block subtitulo %}
+  <small>Olá, {{ g.usuario.nome }}! ·
+    {% if ligada %}Google Agenda ligada ✓ · <a href="{{ url_for('google') }}">trocar</a>
+    {% else %}<a href="{{ url_for('google') }}">Ligar minha Google Agenda</a>{% endif %}
+  </small>
+{% endblock %}
+{% block conteudo %}
+<style>
+  .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .item h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .item p { margin: 0; color: #666; font-size: .9rem; }
+  .acoes { display: flex; gap: 6px; } .acoes button, .acoes .btn { padding: 8px 10px; font-size: .9rem; }
+  .passado { opacity: .55; }
+</style>
+
+{% if not ligada %}
+  <div class="card aviso">Seus livros estão sendo salvos só no app.
+    <a href="{{ url_for('google') }}">Ligue a sua Google Agenda</a> para eles aparecerem lá também.</div>
+{% endif %}
+
+<form class="card" method="post"
+      action="{{ url_for('editar', rid=editando.id) if editando else url_for('incluir') }}">
+  <strong>{{ "Alterar registro" if editando else "Novo registro" }}</strong>
+  <div class="linha">
+    <div><label>Data *</label>
+      <input type="date" name="data" required value="{{ editando.data if editando else hoje }}"></div>
+    <div><label>Hora (opcional)</label>
+      <input type="time" name="hora" value="{{ editando.hora if editando else '' }}"></div>
+  </div>
+  <label>Nome do livro *</label>
+  <input name="livro" required value="{{ editando.livro if editando else '' }}" placeholder="Ex.: Dom Casmurro">
+  <label>Grupo</label>
+  <input name="grupo" value="{{ editando.grupo if editando else '' }}" placeholder="Ex.: Clube do Livro">
+  <button class="primario" type="submit">{{ "Salvar alteração" if editando else "Incluir" }}</button>
+  {% if editando %}<a class="btn sec largo" href="{{ url_for('index') }}">Cancelar</a>{% endif %}
+</form>
+
+<h2 style="font-size:1.05rem">Minha agenda ({{ registros|length }})</h2>
+{% for r in registros %}
+  <div class="card item {{ 'passado' if r.data < hoje }}">
+    <div>
+      <h3>{{ r.livro }}</h3>
+      <p>📅 {{ r.data|br }}{% if r.hora %} às {{ r.hora }}{% endif %}
+         {% if r.grupo %}· 👥 {{ r.grupo }}{% endif %}
+         {% if r.evento_id %}· ✓ Google{% endif %}</p>
+    </div>
+    <div class="acoes">
+      <a class="btn sec" href="{{ url_for('editar', rid=r.id) }}">✏️</a>
+      <form method="post" action="{{ url_for('excluir', rid=r.id) }}"
+            onsubmit='return confirm({{ ("Excluir " ~ r.livro ~ "?")|tojson }})'>
+        <button class="perigo" type="submit">🗑️</button>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <p class="card centro" style="color:#888">Nada cadastrado ainda.</p>
+{% endfor %}
+
+<p class="centro" style="font-size:.85rem"><a href="{{ url_for('arquivo') }}" target="_blank">Ver meu bloco de notas</a></p>
+{% endblock %}

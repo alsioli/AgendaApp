@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form class="card" method="post">
+  <strong>Entrar</strong>
+  <label>E-mail</label>
+  <input type="email" name="email" autocomplete="email" required autofocus>
+  <label>Senha</label>
+  <input type="password" name="senha" autocomplete="current-password" required>
+  <button class="primario" type="submit">Entrar</button>
+</form>
+<div class="card centro">
+  Primeira vez aqui?<br>
+  <a class="btn sec largo" href="{{ url_for('cadastro') }}">Criar minha conta</a>
+</div>
+<p class="centro" style="font-size:.85rem">Agenda de Leituras: app do grupo de leitura para anotar livros e datas na sua Google Agenda.<br><a href="{{ url_for('privacidade') }}">Política de privacidade</a></p>
+{% endblock %}

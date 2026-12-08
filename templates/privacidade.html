@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block subtitulo %}<small>Política de privacidade</small>{% endblock %}
+{% block conteudo %}
+<div class="card">
+  <h2 style="font-size:1.1rem;margin-top:0">Política de privacidade — Agenda de Leituras</h2>
+  <p><b>O que é:</b> um app pessoal, sem fins comerciais, usado por um grupo de leitura para
+     anotar datas de leitura (data, hora, nome do livro e grupo).</p>
+
+  <p><b>O que guardamos:</b> seu nome, seu e-mail, sua senha (criptografada) e os livros que
+     você cadastrar. Se você ligar a Google Agenda, guardamos também a permissão (token)
+     que o Google fornece.</p>
+
+  <p><b>Como usamos o acesso à Google Agenda:</b> somente para criar, alterar e apagar na sua
+     agenda os eventos dos livros que <b>você</b> cadastrar no app. O app não lê, não copia
+     e não mostra seus outros compromissos.</p>
+
+  <p><b>Quem vê seus dados:</b> só você. Cada pessoa vê apenas os próprios livros.
+     Nenhum dado é vendido, compartilhado com terceiros ou usado para publicidade.</p>
+
+  <p><b>Uso dos dados do Google:</b> o uso e a transferência de informações recebidas das APIs
+     do Google seguem a
+     <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank">Política
+     de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
+
+  <p><b>Como remover:</b> no app, em "Minha Google Agenda", toque em "Desligar a Google Agenda".
+     Você também pode remover o acesso em
+     <a href="https://myaccount.google.com/permissions" target="_blank">myaccount.google.com/permissions</a>.
+     Para apagar sua conta e seus dados, fale com a responsável pelo app.</p>
+
+  <p><b>Contato:</b> {{ contato }}</p>
+</div>
+<p class="centro"><a href="{{ url_for('index') }}">← Voltar</a></p>
+{% endblock %}

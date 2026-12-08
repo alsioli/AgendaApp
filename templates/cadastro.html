@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form class="card" method="post">
+  <strong>Criar minha conta</strong>
+  <label>Seu nome</label>
+  <input name="nome" required value="{{ form.get('nome', '') }}" placeholder="Ex.: Maria">
+  <label>Seu e-mail do Gmail (os livros vão para a agenda dele)</label>
+  <input type="email" name="email" autocomplete="email" required value="{{ form.get('email', '') }}"
+         placeholder="voce@gmail.com">
+  <label>Crie uma senha para o app</label>
+  <input type="password" name="senha" autocomplete="new-password" required minlength="4">
+  <label>Código de convite (quem te passou o link sabe)</label>
+  <input name="convite" required value="{{ form.get('convite', '') }}">
+  <button class="primario" type="submit">Criar conta</button>
+</form>
+<p class="centro"><a href="{{ url_for('login') }}">Já tenho conta → Entrar</a></p>
+{% endblock %}

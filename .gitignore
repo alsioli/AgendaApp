@@ -1,0 +1,10 @@
+credentials.json
+token.json
+agenda.txt
+__pycache__/
+service_account.json
+.secret_key
+config.py
+*.zip
+dados/
+client_secret.json
